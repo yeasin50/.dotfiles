@@ -1,6 +1,4 @@
-;;; doom/.config/doom/config/theme.el -*- lexical-binding: t; -*-
-
-;;; theme.el --- Custom Tokyo Night Storm theme
+;;; doom/.config/doom/themes/tokyo_night_strom_theme.el -*- lexical-binding: t; -*-
 
 (deftheme tokyo-night-storm
   "A custom Tokyo Night Storm theme.")
@@ -67,4 +65,4 @@
 
 (provide-theme 'tokyo-night-storm)
 
-;;; theme.el ends here
+;;; tokyo_night_strom_theme.el ends here

@@ -59,12 +59,14 @@
                 (vterm-send-return))))
       )
 
-;; Load custom Tokyo Night Storm theme
-(add-to-list 'custom-theme-load-path doom-user-dir)
-(setq doom-theme 'tokyo-night-storm)
 
 ;;; end of config
 (load! "config/toggle_term")
 (load! "config/floating_window")
 (load! "config/close_buffer")
 (load! "config/lsp")
+
+(add-to-list 'custom-theme-load-path
+             (expand-file-name "themes" doom-user-dir))
+
+(setq doom-theme 'tokyo-night-storm)
