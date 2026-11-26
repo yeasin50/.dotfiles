@@ -1,8 +1,7 @@
 local wezterm = require("wezterm")
 
--- get color schema from  colors if failes then  use Tokyo Night
+-- get color schema from  colors if fails then  use Tokyo Night
 local function get_color_scheme()
-	-- 2. Use the absolute path, because Lua doesn't understand "~"
 	local wallust_path = "/home/yeasin/.config/wezterm/colors/wallust.toml"
 	local file = io.open(wallust_path, "r")
 	if file then
@@ -12,7 +11,6 @@ local function get_color_scheme()
 	return "Tokyo Night Storm"
 end
 
--- 3. Now this line will work, because 'config' exists!
 return {
 	front_end = "WebGpu",
 	color_scheme = get_color_scheme(),
@@ -44,8 +42,8 @@ return {
 
 	enable_tab_bar = true,
 	-- window_decorations = "NONE | RESIZE",
-	window_background_opacity = 0.8,
-	text_background_opacity = 1.0,
+	window_background_opacity = 0.85,
+	text_background_opacity = 0.45,
 	window_padding = {
 		left = 0,
 		right = 0,

@@ -1,7 +1,9 @@
 ;;; doom/.config/doom/config/toggle_term.el -*- lexical-binding: t; -*-
 
 ;;; toggle_term.el -*- lexical-binding: t; -*-
-
+;;; Show toggle terminal with  ctrl+ \
+;;; wanted to mimic the floating toggle term of nvim
+;;;
 (defvar my/terminal-buffer "*vterm-popup*")
 
 (defun my/toggle-floating-terminal ()
@@ -23,7 +25,7 @@
                 buffer
                 '((side . bottom)
                   (slot . 0)
-                  (window-height . 0.3)))))
+                  (window-height . 0.45)))))
           (select-window window))))))
 
 (map! :map vterm-mode-map

@@ -27,6 +27,29 @@ return {
 				},
 			})
 
+			-- Transparent Neo-tree background
+			local function transparent_neo_tree()
+				for _, group in ipairs({
+					"NeoTreeNormal",
+					"NeoTreeNormalNC",
+					"NeoTreeEndOfBuffer",
+					"NeoTreeWinSeparator",
+					"NeoTreeCursorLine",
+					"NeoTreeSignColumn",
+				}) do
+					vim.api.nvim_set_hl(0, group, {
+						bg = "NONE",
+						ctermbg = "NONE",
+					})
+				end
+			end
+
+			transparent_neo_tree()
+
+			vim.api.nvim_create_autocmd("ColorScheme", {
+				callback = transparent_neo_tree,
+			})
+
 			-- auto-refresh diagnostics in Neo-tree
 			vim.api.nvim_create_autocmd({ "DiagnosticChanged" }, {
 				callback = function()
@@ -42,7 +65,7 @@ return {
 		"antosha417/nvim-lsp-file-operations",
 		dependencies = {
 			"nvim-lua/plenary.nvim",
-			"nvim-neo-tree/neo-tree.nvim", -- loads after Neo-tree
+			"nvim-neo-tree/neo-tree.nvim",
 		},
 		config = function()
 			require("lsp-file-operations").setup()

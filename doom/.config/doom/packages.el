@@ -16,6 +16,14 @@
 (package! ultra-scroll) ;; didn't work
 
 (package! vertico-posframe) ;; for floating files show
+(package! nerd-icons)
+
+;;; for markdown
+(package! textui
+  :recipe (:host github :repo "yibie/textui"))
+
+(package! md-mode
+  :recipe (:host github :repo "yibie/md-mode"))
 
 
 ;; To install SOME-PACKAGE from MELPA, ELPA or emacsmirror:

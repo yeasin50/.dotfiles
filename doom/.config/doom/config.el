@@ -4,26 +4,8 @@
 (setq user-full-name "Md. Yeasin Sheikh"
       user-mail-address "")
 
-;; Appearance
-(setq doom-font (font-spec :family "JetBrainsMono Nerd Font" :size 16)
-      display-line-numbers-type 'relative
-      font-lock-maximum-decoration t)
-(setq-default line-spacing 4)
 
-(menu-bar-mode -1)
-
-
-;; smooth scroll not working
-(after! ultra-scroll
-  (setq scroll-conservatively 101
-        scroll-margin 3
-        scroll-preserve-screen-position t)
-
-  ;; Restore normal Evil half-page scrolling
-  (define-key evil-motion-state-map (kbd "C-d") #'evil-scroll-down)
-  (define-key evil-motion-state-map (kbd "C-u") #'evil-scroll-up))
-;; < end of smooth  scroll
-
+(load! "config/appearance")
 
 ;; WakaTime
 (use-package! wakatime-mode
@@ -31,14 +13,44 @@
   (global-wakatime-mode 1))
 
 
+
+(use-package! md-mode
+  :mode ("\\.md\\'" . md-mode)
+  :init
+  (setq md-mode-auto-align-tables t
+        md-mode-fold-front-matter-on-open t
+        md-mode-toc-side 'left
+        md-mode-toc-width 28
+        md-render-prettify-tables t
+        md-render-table-use-unicode-borders t
+        md-render-table-wrap-columns t))
+;; :bind (:map md-mode-map
+  ;;        ("C-c C-v" . md-mode-toggle-markup)
+  ;;        ("C-c C-t" . md-mode-toggle-toc)))
+
+
 ;; Org
 (setq org-directory "~/org/")
 
-;; Navigation
+;; something bothered me
+; (map! :leader
+;       "f" nil)
+
+;; prefer having  zz at .25 like instead of middle
+;;
+(defun my/evil-scroll-line-to-24 ()
+  (interactive)
+  (recenter (round (* (window-body-height) 0.24))))
+
+(map! :n "zz" #'my/evil-scroll-line-to-24)
+
+;; Navigation  using  fd-find
 (map! :leader
-      :desc "Recent files"       "f f" #'recentf-open-files
-      :desc "Find project files" "c f" #'projectile-find-file
-      :desc "Open URL at point"  "g x" #'browse-url-at-point)
+      :desc "Recent files"             "SPC" #'recentf-open-files
+      :desc "Find project files (fd)"  "f f" #'consult-fd
+      :desc "Find word"                "f w" #'consult-ripgrep
+      :desc "Open URL at point"        "g x" #'browse-url-at-point
+      :desc "Search current buffer"    "/"   #'consult-line)
 
 ;; Visual line navigation
 (global-visual-line-mode 1)
@@ -65,6 +77,7 @@
 (load! "config/floating_window")
 (load! "config/close_buffer")
 (load! "config/lsp")
+(load! "config/neo_tree")
 
 (add-to-list 'custom-theme-load-path
              (expand-file-name "themes" doom-user-dir))

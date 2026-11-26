@@ -63,22 +63,22 @@ vim.api.nvim_set_keymap("i", "<S-Right>", "<Esc>vwea", { noremap = true, silent 
 -- vim.api.nvim_set_keymap('i', '{', '{}<Left>', { noremap = true, silent = true })
 --
 
--- for wallust or capicino
-vim.opt.termguicolors = false
-
 require("config.plugins.go_modify_tags")
 require("config.lazy")
 require("config.neovide")
 
--- Transparent background
--- vim.cmd([[
---   highlight Normal guibg=NONE ctermbg=NONE
---   highlight NormalNC guibg=NONE ctermbg=NONE
---   highlight SignColumn guibg=NONE ctermbg=NONE
---   highlight VertSplit guibg=NONE ctermbg=NONE
---   highlight StatusLine guibg=NONE ctermbg=NONE
--- ]])
---
+--->> Transparent theme config
+-- for wallust or capicino
+-- vim.opt.termguicolors = true
+-- -- Transparent background
+vim.cmd([[
+  highlight Normal guibg=NONE ctermbg=NONE
+  highlight NormalNC guibg=NONE ctermbg=NONE
+  highlight SignColumn guibg=NONE ctermbg=NONE
+  highlight VertSplit guibg=NONE ctermbg=NONE
+  highlight StatusLine guibg=NONE ctermbg=NONE
+]])
+--- << End of  Transparent theme
 
 ---
 -- vim.keymap.set("n", "<leader>rr", function()
