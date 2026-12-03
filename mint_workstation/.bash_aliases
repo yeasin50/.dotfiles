@@ -7,6 +7,7 @@ alias cls='clear'
 alias reload='source ~/.bashrc'
 
 alias vi='nvim'
+alias v='nvim'
 alias e='emacsclient -c -n -a ""'
 
 # alias viyt='NVIM_APPNAME=nvim.yt nvim'
