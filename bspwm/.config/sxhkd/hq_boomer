@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+OUTPUT="eDP-1" # Replace with your xrandr output name
+
+# Scale up virtual framebuffer to 2x
+xrandr --output "$OUTPUT" --scale 4x4
+sleep 0.25
+
+# Run boomer (blocks until you quit with q or ESC)
+DRI_PRIME=0 boomer
+
+# Restore normal 1x1 scaling
+xrandr --output "$OUTPUT" --scale 1x1

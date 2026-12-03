@@ -92,12 +92,13 @@ super + {1-6}
 super + shift + {1-6}
     bspc node -d {1-6}
 
-
+super + z
+     ~/.config/sxhkd/hq_boomer
 
 # game specifics 
 
-Page_Up ; {1-9}
-    ~/.config/sxhkd/click_loop {1-9}
-
-Page_Down
-    ~/.config/sxhkd/click_loop
+# Page_Up ; {1-9}
+#     ~/.config/sxhkd/click_loop {1-9}
+#
+# Page_Down
+#     ~/.config/sxhkd/click_loop
