@@ -5,11 +5,14 @@
 
 (after! treemacs
   (setq treemacs-width 34
+        treemacs-width-is-initially-locked nil
         treemacs-indentation 2
         treemacs-show-hidden-files t
         treemacs-display-in-side-window t
-        treemacs-file-event-delay 100
-        treemacs-tag-follow-delay 0.1)
+        window-resize-pixelwise t
+        window-divider-default-places 'right-only
+        window-divider-default-right-width 4)
+  (window-divider-mode 1)
   (treemacs-indent-guide-mode t)
   (treemacs-follow-mode t)
   (treemacs-filewatch-mode t)
