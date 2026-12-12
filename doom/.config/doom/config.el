@@ -17,13 +17,17 @@
 (use-package! md-mode
   :mode ("\\.md\\'" . md-mode)
   :init
+  (unless (fboundp 'mixed-pitch-mode)
+    (define-minor-mode mixed-pitch-mode "Dummy fallback." :lighter nil))
   (setq md-mode-auto-align-tables t
         md-mode-fold-front-matter-on-open t
         md-mode-toc-side 'left
         md-mode-toc-width 28
         md-render-prettify-tables t
         md-render-table-use-unicode-borders t
-        md-render-table-wrap-columns t))
+        md-render-table-wrap-columns t)
+  :config
+  (add-hook 'md-mode-hook (lambda () (flycheck-mode -1))))
 ;; :bind (:map md-mode-map
   ;;        ("C-c C-v" . md-mode-toggle-markup)
   ;;        ("C-c C-t" . md-mode-toggle-toc)))
@@ -82,4 +86,4 @@
 (add-to-list 'custom-theme-load-path
              (expand-file-name "themes" doom-user-dir))
 
-(setq doom-theme 'tokyo-night-storm)
+(setq doom-theme 'doom-one)

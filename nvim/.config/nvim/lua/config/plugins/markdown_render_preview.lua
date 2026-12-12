@@ -6,7 +6,13 @@ return {
 			"nvim-treesitter/nvim-treesitter",
 			"echasnovski/mini.icons",
 		},
-		opts = {},
+		opts = {
+			heading = {
+				border = false,
+				width = "block",
+				backgrounds = {},
+			},
+		},
 	},
 
 	{

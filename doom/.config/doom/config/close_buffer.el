@@ -1,29 +1,31 @@
 ;;; doom/.config/doom/config/close_buffer.el -*- lexical-binding: t; -*-
 
-;; Close current buffer
+;; close open bufdffer
 (map! "C-q" #'kill-this-buffer)
 
 
-;; Centaur Tabs: Switch top tabs with Alt+1..9 everywhere (including vterm)
+;;; switch  btween buffer with  alt+key
+(defun my/centaur-tabs-tab-label (tab)
+  (let* ((tabs (centaur-tabs-view (centaur-tabs-current-tabset)))
+         (pos (cl-position tab tabs :test #'equal))
+         (name (format "%s" (car tab))))
+    (if pos
+        (format " %d.%s " (1+ pos) name)
+      (format " %s " name))))
+
 (after! centaur-tabs
-  (centaur-tabs-mode 1)
+  (setq centaur-tabs-tab-label-function #'my/centaur-tabs-tab-label))
 
-  (defun my/centaur-tabs-select-tab (index)
-    "Switch to the INDEX-th visible tab in the top Centaur Tabs bar."
-    (let* ((tabs (centaur-tabs-view (centaur-tabs-current-tabset)))
-           (tab (nth (1- index) tabs)))
-      (when tab
-        (centaur-tabs-buffer-select-tab tab))))
+(map! :g "M-1" #'centaur-tabs-select-visible-tab
+      :g "M-2" #'centaur-tabs-select-visible-tab
+      :g "M-3" #'centaur-tabs-select-visible-tab
+      :g "M-4" #'centaur-tabs-select-visible-tab
+      :g "M-5" #'centaur-tabs-select-visible-tab
+      :g "M-6" #'centaur-tabs-select-visible-tab
+      :g "M-7" #'centaur-tabs-select-visible-tab
+      :g "M-8" #'centaur-tabs-select-visible-tab
+      :g "M-9" #'centaur-tabs-select-visible-tab)
 
-  (dotimes (i 9)
-    (let* ((n (1+ i))
-           (key (format "M-%d" n)))
-      (map! :niv key
-            (lambda ()
-              (interactive)
-              (my/centaur-tabs-select-tab n))))))
-
-;; Prevent vterm from swallowing Alt+1..9 so you can switch out of terminal tabs
 (after! vterm
   (dolist (n (number-sequence 1 9))
     (add-to-list 'vterm-keymap-exceptions (format "M-%d" n))))

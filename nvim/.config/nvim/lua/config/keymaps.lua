@@ -84,3 +84,23 @@ local run = require("config.run_file")
 vim.keymap.set("n", "<leader>r", run.fileRunner, {
 	desc = "Smart Run (Dart(Flutter HotRestart)/C(gcc)/Python(Manim))",
 })
+
+-- Fold like emacs  on  tab press
+function _G.md_fold(lnum)
+	local h = vim.fn.getline(lnum):match("^(#+)%s")
+	return h and (">" .. #h) or "="
+end
+
+vim.api.nvim_create_autocmd({ "BufWinEnter", "FileType" }, {
+	callback = function(ev)
+		if vim.api.nvim_buf_get_name(ev.buf):sub(-3):lower() ~= ".md" then
+			return
+		end
+		vim.wo.foldmethod = "expr"
+		vim.wo.foldexpr = "v:lua.md_fold(v:lnum)"
+		vim.wo.foldlevel = 99
+		vim.keymap.set("n", "<Tab>", function()
+			return vim.api.nvim_get_current_line():match("^#+%s") and "za" or "<Tab>"
+		end, { buffer = ev.buf, expr = true, silent = true })
+	end,
+})
