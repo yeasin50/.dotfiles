@@ -17,6 +17,8 @@
 
 (package! vertico-posframe) ;; for floating files show
 (package! nerd-icons)
+(package! fzf)
+(package! all-the-icons)
 
 ;;; for markdown
 (package! textui
