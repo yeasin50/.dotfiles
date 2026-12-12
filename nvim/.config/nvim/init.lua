@@ -3,7 +3,7 @@ vim.g.maplocalleader = " "
 vim.opt.colorcolumn = "120"
 
 vim.opt.clipboard = "unnamedplus"
-vim.opt.cmdheight = 1
+vim.opt.cmdheight = 0
 vim.opt.linespace = 8
 
 vim.opt.numberwidth = 4
@@ -29,12 +29,15 @@ vim.keymap.set("n", "<leader>`", "<C-^>", {
 })
 -- vim.keymap.set("n", "<Esc>", ":nohlsearch<CR>", { desc = "Clear search highlight" })
 
--- Save view (folds, cursor, etc.) only for real files
+-- Save cursor position in views, NOT folds (stops files opening folded)
+vim.opt.viewoptions = { "cursor", "folds" } -- remove "folds" if you never want folds saved:
+vim.opt.viewoptions = { "cursor", "slash", "unix" }
+
+-- Save view only for normal, named file buffers
 vim.api.nvim_create_autocmd("BufWinLeave", {
 	callback = function(args)
-		local ft = vim.bo[args.buf].filetype
-		if ft ~= "oil" and vim.api.nvim_buf_get_name(args.buf) ~= "" then
-			vim.cmd("mkview")
+		if vim.bo[args.buf].buftype == "" and vim.api.nvim_buf_get_name(args.buf) ~= "" then
+			vim.cmd("silent! mkview")
 		end
 	end,
 })
