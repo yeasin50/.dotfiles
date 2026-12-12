@@ -1,31 +1,36 @@
 ;;; doom/.config/doom/config/neo_tree.el -*- lexical-binding: t; -*-
 
-(setq doom-themes-treemacs-theme "doom-colors")
-
 (map! :leader
-      :desc "Toggle file tree" "e" #'treemacs)
+      :desc "Toggle file tree" "e" #'+treemacs/toggle)
 
 (after! treemacs
-  (treemacs-indent-guide-mode t)
-  (setq treemacs-indent-guide-style 'line
+  (setq treemacs-width 34
         treemacs-indentation 2
-        treemacs-width 30
         treemacs-show-hidden-files t
-        treemacs-display-in-side-window t)
-
+        treemacs-display-in-side-window t
+        treemacs-file-event-delay 100
+        treemacs-tag-follow-delay 0.1)
+  (treemacs-indent-guide-mode t)
   (treemacs-follow-mode t)
   (treemacs-filewatch-mode t)
-  (treemacs-git-mode 'deferred)
+  (add-hook 'treemacs-mode-hook (lambda () (display-line-numbers-mode -1)))
 
-  (add-hook 'treemacs-mode-hook #'hide-mode-line-mode))
+  (defun my/treemacs-delete ()
+    "Delete the file or directory at point in Treemacs."
+    (interactive)
+    (cond
+     ((fboundp 'treemacs-delete-file) (call-interactively #'treemacs-delete-file))
+     ((fboundp 'treemacs-delete-single-node) (call-interactively #'treemacs-delete-single-node))
+     (t (call-interactively #'treemacs-delete)))))
 
-(after! treemacs-evil
+(after! (:and treemacs treemacs-evil)
+  (define-key evil-treemacs-state-map (kbd "d") nil)
+  (evil-define-key* 'treemacs treemacs-mode-map
+    (kbd "RET") #'treemacs-RET-action
+    (kbd "a")   #'treemacs-create-file
+    (kbd "d")   #'my/treemacs-delete)
   (map! :map evil-treemacs-state-map
-        "a" #'treemacs-create-file
-        "A" #'treemacs-create-dir
-        "d" #'treemacs-delete-file
-        "r" #'treemacs-rename-file
-        "m" #'treemacs-move-file
-        "s" #'treemacs-visit-node-horizontal-split
-        "v" #'treemacs-visit-node-vertical-split
-        "H" #'treemacs-toggle-show-dotfiles))
+        "RET" #'treemacs-RET-action
+        "a"   #'treemacs-create-file
+        "d"   #'my/treemacs-delete)
+  (evil-normalize-keymaps))
